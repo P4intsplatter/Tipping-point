@@ -210,7 +210,7 @@ dialog small {font-size:14px;padding-inline:8px}
 #ground small {margin-bottom:5px}
 #ground em {font: bold 14px Arial;color:#704620}
 #ground output {font-weight:bold}
-@media(max-width:820px){#ground{grid-template-columns:1fr}}
+
 #below {position:absolute;bottom:0;left:5%;right:5%;z-index:195;max-height:100%;
  overflow:auto;background:#eee9d9;padding:4px;border-radius:10px 10px 0 0;
  box-shadow:0 -3px 12px #30271652;transition:transform .24s ease,visibility 0s}
@@ -227,8 +227,27 @@ dialog small {font-size:14px;padding-inline:8px}
 @media(max-width:820px){
  #scavengers {position:static}
  #below {left:1%;right:1%}
- #ground {grid-template-columns:repeat(3,minmax(265px,1fr));overflow-x:auto;scroll-snap-type:x mandatory}
- #ground button {scroll-snap-align:start}
+ #ground {grid-template-columns:repeat(3,minmax(0,1fr));zoom:.75}
+ #ground button {min-width:0;overflow-wrap:anywhere}
+ #ground strong {padding-right:46px}
+ .charge .glass {
+   position:fixed;z-index:240;pointer-events:none;
+   right:calc(12px + env(safe-area-inset-right));
+   bottom:calc(12px + env(safe-area-inset-bottom));
+   width:50px;height:58px;padding:7px;background:#fff9ea;
+   border-radius:12px;box-shadow:0 2px 8px #30271652;
+ }
+ .charge.ready .glass {background:#dcfce7;outline:3px solid #20734d}
+ /* A filter on the parent would anchor the fixed glass to the controls. */
+ .watching .charge {filter:none}
+ .watching .charge > * {filter:grayscale(1)}
+ #land .news,#fieldNews {scale:.5;transform-origin:top left}
+}
+@media(max-width:600px){#ground {zoom:.6}}
+@media(max-width:480px){#ground {zoom:.48}}
+@media(max-width:390px){#ground {zoom:.4}}
+@media(max-width:340px){
+ #ground {zoom:.35}
 }
 @media(prefers-reduced-motion:reduce){#below,#below[inert]{transition:none}}
 #ground .availability {position:static;transform:none;font-style:italic}
